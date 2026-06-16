@@ -1,73 +1,182 @@
-/* Base Accessibility Styles */
+/* --- Core Styles & Advanced Variables --- */
 :root {
-    --bg-color: #ffffff;
-    --text-color: #121212;
-    --primary-color: #0056b3; /* High contrast blue */
-    --focus-outline: #d9381e;
+  --bg-primary: #f9fafb;
+  --bg-surface: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --accent: #0891b2;
+  --accent-hover: #0e7490;
+  --accent-glow: rgba(6, 182, 212, 0.15);
+  --border-color: #e5e7eb;
+  --transition-smooth: all 0.3s ease-in-out;
+}
+
+/* Dark Mode Overrides */
+html.dark {
+  --bg-primary: #030712;
+  --bg-surface: #111827;
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --accent: #22d3ee;
+  --accent-hover: #67e8f9;
+  --accent-glow: rgba(34, 211, 238, 0.2);
+  --border-color: #1f2937;
+}
+
+/* --- Accessibility Skip Link Fix --- */
+/* This hides the link off-screen by default */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--accent);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  z-index: 100;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* This brings it on-screen ONLY on keyboard focus */
+.skip-link:focus {
+  top: 10px;
+}
+
+/* --- Layout Base --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    line-height: 1.6;
-    margin: 0;
-    padding: 20px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  padding: 2rem;
+  transition: var(--transition-smooth);
 }
 
-/* Skip Link style - invisible normally, visible on Tab focus */
-.skip-link {
-    position: absolute;
-    top: -100px;
-    left: 0;
-    background: var(--focus-outline);
-    color: white;
-    padding: 10px;
-    z-index: 100;
-    transition: top 0.2s;
-}
-.skip-link:focus {
-    top: 0;
+.container {
+  max-width: 896px;
+  margin: 0 auto;
 }
 
-/* Keyboard Navigation Focus Indicator (Strict WCAG Rule) */
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-    outline: 3px solid var(--focus-outline);
-    outline-offset: 2px;
+/* --- Header Layout Refinements --- */
+header {
+  display: flex;
+  align-items: center; /* Vertical Center */
+  justify-content: space-between; /* Push items apart */
+  padding-bottom: 2rem;
+  border-b: 1px solid var(--border-color);
+  margin-bottom: 3rem;
 }
 
-header, main, footer, section, article {
-    padding: 15px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
+.header-name {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem; /* Consistent Spacing */
 }
 
 nav ul {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    gap: 15px;
+  display: flex;
+  list-style: none;
+  gap: 1.25rem;
 }
 
 nav a {
-    color: var(--primary-color);
-    text-decoration: underline;
-    font-weight: bold;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 600;
+  transition: var(--transition-smooth);
 }
 
-form {
-    max-width: 400px;
+nav a:hover,
+nav a.active {
+  color: var(--accent);
 }
-input, textarea, button {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    font-size: 1rem;
+
+/* Theme Toggle Button Fixes */
+#theme-toggle {
+  padding: 0.5rem;
+  background-color: var(--border-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: var(--transition-smooth);
 }
-button {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
+#theme-toggle:hover {
+  background-color: var(--accent-glow);
+  color: var(--accent);
+}
+
+/* --- Content Sections --- */
+main section {
+  margin-bottom: 4rem;
+}
+
+/* Accent Decor Fix for About Page */
+.border-left-decor {
+  position: relative;
+  padding-left: 1.5rem;
+  display: inline-block; /* Helps with alignment */
+}
+
+.border-left-decor::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%; /* Fixed: Starts lower to align with text */
+  height: 70%; /* Fixed: Adjusts length */
+  width: 5px;
+  background-color: var(--accent);
+  border-radius: 10px;
+}
+
+/* Components */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: var(--transition-smooth);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border-color: var(--accent);
+}
+
+.btn {
+  background-color: var(--accent);
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: var(--transition-smooth);
+}
+.btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* --- Contact Page Fixes --- */
+.contact-btn-group {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-end; /* Align button to the right */
+    margin-bottom: 3rem; /* Fixed: Spacing at bottom of page */
 }

@@ -1,131 +1,54 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Learn more about Chandu Palleti, an AI engineering student and Full-Stack Web Developer, detailing core skills and technical background.">
-    
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;">
-    
-    <meta name="theme-color" content="#06b6d4">
-    <link rel="manifest" href="manifest.json">
-
+    <meta name="description" content="Chandu Palleti - AI Engineering Student.">
+    <link rel="stylesheet" href="style.css">
     <title>About Me | Chandu Palleti</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        cyan: { 400: '#22d3ee', 500: '#06b6d4', 600: '#0891b2' }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        .skip-link {
-            position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
-            background-color: #06b6d4; color: white; padding: 10px 20px; border-radius: 5px; z-index: 100;
-        }
-        .skip-link:focus { top: 10px; }
-        
-        a:focus-visible, button:focus-visible {
-            outline: 3px solid #22d3ee; outline-offset: 4px;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, ::before, ::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        }
-    </style>
 </head>
-
-<body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300 font-sans antialiased m-0 p-4 md:p-8">
-
-    <a href="#main-content" class="skip-link font-bold">Skip to main content</a>
-
-    <header role="banner" class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center pb-6 border-b border-gray-300 dark:border-gray-800">
-        <div class="text-center md:text-left mb-4 md:mb-0">
-            <h1 class="text-4xl font-extrabold tracking-tight">Chandu Palleti</h1>
-            <p class="text-lg text-cyan-600 dark:text-cyan-400 font-medium mt-1">AI Engineering Student & Web Developer</p>
-        </div>
-        
-        <div class="flex items-center gap-6">
-            <nav role="navigation" aria-label="Primary Navigation">
-                <ul class="flex gap-4 font-bold">
-                    <li><a href="index.html" class="hover:text-cyan-500 transition">Home</a></li>
-                    <li><a href="about.html" aria-current="page" class="hover:text-cyan-500 transition text-cyan-500">About</a></li>
-                    <li><a href="contact.html" class="hover:text-cyan-500 transition">Contact</a></li>
+<body>
+    <header role="banner" class="container">
+        <h1 class="header-name">Chandu Palleti</h1>
+        <div class="header-controls">
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
-            
-            <button id="theme-toggle" aria-pressed="true" aria-label="Toggle Dark Mode" class="p-2 bg-gray-200 dark:bg-gray-800 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-700 transition">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-            </button>
+            <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
         </div>
     </header>
 
-    <main id="main-content" role="main" class="max-w-4xl mx-auto mt-10">
-        
-        <section aria-labelledby="bio-heading" class="mb-12">
-            <h2 id="bio-heading" class="text-3xl font-extrabold mb-6 border-l-4 border-cyan-500 pl-4">My Background</h2>
-            <div class="p-6 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 shadow-md">
-                <p class="text-lg leading-relaxed mb-4">
-                    I am an engineering student specializing in <strong class="text-cyan-600 dark:text-cyan-400">Artificial Intelligence</strong>. My passion lies at the intersection of core AI logic and seamless frontend user experiences. I thrive on creating clean, intuitive, and highly accessible web architectures.
-                </p>
-                <p class="text-lg leading-relaxed">
-                    With a strong focus on modern full-stack development, I build robust systems that solve real-world problems. I ensure that every line of code I write follows strict accessibility guidelines, making the digital world inclusive for everyone.
-                </p>
-            </div>
-        </section>
-
-        <section aria-labelledby="skills-heading" class="mb-12">
-            <h2 id="skills-heading" class="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-200">Core Competencies</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                
-                <div class="p-6 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 shadow-md hover:shadow-cyan-500/10 transition-shadow">
-                    <h3 class="text-xl font-bold text-cyan-600 dark:text-cyan-400 mb-2">Full-Stack Architecture</h3>
-                    <p class="text-gray-600 dark:text-gray-400">Building components and interfaces using <strong>React.js</strong> and the <strong>MERN stack</strong>, combined with highly responsive layouts powered by <strong>Tailwind CSS</strong>.</p>
-                </div>
-
-                <div class="p-6 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 shadow-md hover:shadow-cyan-500/10 transition-shadow">
-                    <h3 class="text-xl font-bold text-cyan-600 dark:text-cyan-400 mb-2">AI Implementation</h3>
-                    <p class="text-gray-600 dark:text-gray-400">Leveraging core AI models and smart algorithms to process complex datasets, optimize workflows, and build automated digital assistants.</p>
-                </div>
-
-                <div class="p-6 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 shadow-md hover:shadow-cyan-500/10 transition-shadow">
-                    <h3 class="text-xl font-bold text-cyan-600 dark:text-cyan-400 mb-2">Web Accessibility (WCAG)</h3>
-                    <p class="text-gray-600 dark:text-gray-400">Adhering strictly to modern semantic HTML5 standards and ARIA practices to achieve 100% scores in screen-reader and user accessibility audits.</p>
-                </div>
-
-                <div class="p-6 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 shadow-md hover:shadow-cyan-500/10 transition-shadow">
-                    <h3 class="text-xl font-bold text-cyan-600 dark:text-cyan-400 mb-2">Agile & Interactive UI</h3>
-                    <p class="text-gray-600 dark:text-gray-400">Creating modern user controls, such as secure native modals, responsive dark/light toggles, and seamless keyboard navigation states.</p>
-                </div>
-
+    <main id="main-content" role="main" class="container">
+        <section>
+            <h2 class="border-left-decor">My Background</h2>
+            <div class="card">
+                <p>I am an engineering student specializing in <strong>Artificial Intelligence</strong>. My passion lies at the intersection of core AI logic and seamless frontend user experiences. I thrive on creating clean, intuitive, and highly accessible web architectures.</p>
+                <p style="margin-top: 1rem;">With a strong focus on modern full-stack development, I build robust systems that solve real-world problems. I ensure that every line of code I write follows strict accessibility guidelines, making the digital world inclusive for everyone.</p>
             </div>
         </section>
     </main>
 
-    <footer role="contentinfo" class="max-w-4xl mx-auto mt-12 pt-6 border-t border-gray-300 dark:border-gray-800 text-center text-gray-500 text-sm">
-        <p>&copy; 2026 Chandu Palleti. Developed with strict adherence to WCAG standards.</p>
-    </footer>
-
     <script>
         const toggleBtn = document.getElementById('theme-toggle');
         const htmlElement = document.documentElement;
-
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlElement.classList.add('dark');
+            toggleBtn.textContent = '☀️';
+        }
         toggleBtn.addEventListener('click', () => {
-            const isDark = htmlElement.classList.toggle('dark');
-            toggleBtn.setAttribute('aria-pressed', isDark);
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                toggleBtn.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.classList.add('dark');
+                toggleBtn.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
         });
     </script>
 </body>

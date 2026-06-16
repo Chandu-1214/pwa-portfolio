@@ -1,120 +1,69 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact Chandu Palleti for engineering collaborations and full-stack web projects.">
-    
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;">
-    
-    <meta name="theme-color" content="#06b6d4">
-    <link rel="manifest" href="manifest.json">
-
+    <meta name="description" content="Contact Chandu Palleti.">
+    <link rel="stylesheet" href="style.css">
     <title>Contact Me | Chandu Palleti</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: { extend: { colors: { cyan: { 400: '#22d3ee', 500: '#06b6d4', 600: '#0891b2' } } } }
-        }
-    </script>
-
-    <style>
-        .skip-link {
-            position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
-            background-color: #06b6d4; color: white; padding: 10px 20px; border-radius: 5px; z-index: 100;
-        }
-        .skip-link:focus { top: 10px; }
-        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #22d3ee; outline-offset: 4px; }
-    </style>
 </head>
-
-<body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300 font-sans antialiased m-0 p-4 md:p-8">
-
-    <a href="#main-content" class="skip-link font-bold">Skip to main content</a>
-
-    <header role="banner" class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center pb-6 border-b border-gray-300 dark:border-gray-800">
-        <div class="text-center md:text-left mb-4 md:mb-0">
-            <h1 class="text-4xl font-extrabold tracking-tight">Chandu Palleti</h1>
-            <p class="text-lg text-cyan-600 dark:text-cyan-400 font-medium mt-1">AI Engineering Student & Web Developer</p>
-        </div>
-        <div class="flex items-center gap-6">
-            <nav role="navigation" aria-label="Primary Navigation">
-                <ul class="flex gap-4 font-bold">
-                    <li><a href="index.html" class="hover:text-cyan-500 transition">Home</a></li>
-                    <li><a href="about.html" class="hover:text-cyan-500 transition">About</a></li>
-                    <li><a href="contact.html" aria-current="page" class="text-cyan-500">Contact</a></li>
+<body>
+    <header role="banner" class="container">
+        <h1 class="header-name">Chandu Palleti</h1>
+        <div class="header-controls">
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
                 </ul>
             </nav>
-            <button id="theme-toggle" aria-pressed="true" aria-label="Toggle Dark Mode" class="p-2 bg-gray-200 dark:bg-gray-800 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-700 transition">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-            </button>
+            <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
         </div>
     </header>
 
-    <main id="main-content" role="main" class="max-w-xl mx-auto mt-10">
-        <section aria-labelledby="contact-heading">
-            <h2 id="contact-heading" class="text-3xl font-extrabold mb-2 border-l-4 border-cyan-500 pl-4">Get In Touch</h2>
-            <p class="text-gray-600 dark:text-gray-400 mb-8">Drop a message below!</p>
-            
-            <div class="p-6 md:p-8 border border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-gray-900 shadow-xl">
-                <form id="contactForm" class="space-y-6">
-                    <div>
-                        <label for="name" class="block text-sm font-bold mb-2 text-gray-700 dark:text-gray-300">Full Name</label>
-                        <input type="text" id="name" required aria-required="true" autocomplete="name" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition" placeholder="John Doe">
+    <main id="main-content" role="main" class="container">
+        <section>
+            <h2 class="border-left-decor">Get In Touch</h2>
+            <div class="card">
+                <form action="https://formspree.io/f/mwvjzqpw" method="post">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="name" style="display: block; margin-bottom: 0.5rem; font-weight: 700;">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary);" required>
                     </div>
-                    <div>
-                        <label for="email" class="block text-sm font-bold mb-2 text-gray-700 dark:text-gray-300">Email Address</label>
-                        <input type="email" id="email" required aria-required="true" autocomplete="email" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition" placeholder="chandu@example.com">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 700;">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="chandu@example.com" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary);" required>
                     </div>
-                    <div>
-                        <label for="message" class="block text-sm font-bold mb-2 text-gray-700 dark:text-gray-300">Your Message</label>
-                        <textarea id="message" rows="5" required aria-required="true" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition resize-none" placeholder="Tell me about your inquiry..."></textarea>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="message" style="display: block; margin-bottom: 0.5rem; font-weight: 700;">Your Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or inquiry..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); resize: none;" required></textarea>
                     </div>
-                    <div>
-                        <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3.5 px-4 rounded-lg shadow-lg transition">Send Message</button>
+                    <div class="contact-btn-group">
+                        <button type="submit" class="btn">Send Message</button>
                     </div>
                 </form>
             </div>
         </section>
     </main>
 
-    <dialog id="successModal" class="p-8 rounded-2xl shadow-2xl bg-white dark:bg-gray-900 text-gray-900 dark:text-white border border-cyan-500 backdrop:bg-gray-950/70 m-auto">
-        <h3 class="text-2xl font-bold mb-2 text-cyan-600 dark:text-cyan-400">Message Sent!</h3>
-        <p class="mb-6 text-gray-600 dark:text-gray-400">Thank you, Chandu will get back to you shortly.</p>
-        <form method="dialog" class="flex justify-end">
-            <button class="px-5 py-2.5 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 transition font-bold">Awesome</button>
-        </form>
-    </dialog>
-
-    <footer role="contentinfo" class="max-w-4xl mx-auto mt-12 pt-6 border-t border-gray-300 dark:border-gray-800 text-center text-gray-500 text-sm">
-        <p>&copy; 2026 Chandu Palleti. Offline Adaptive Architecture.</p>
-    </footer>
-
     <script>
-        // PWA Service Worker Registration
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./service-worker.js');
-            });
-        }
-
-        // Dark Mode
         const toggleBtn = document.getElementById('theme-toggle');
         const htmlElement = document.documentElement;
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlElement.classList.add('dark');
+            toggleBtn.textContent = '☀️';
+        }
         toggleBtn.addEventListener('click', () => {
-            htmlElement.classList.toggle('dark');
-        });
-
-        // Contact Form Native Intercept Logic (No Reload)
-        const form = document.getElementById('contactForm');
-        const modal = document.getElementById('successModal');
-
-        form.addEventListener('submit', (e) => {
-            e.preventDefault(); // Prevents page from reloading
-            modal.showModal();  // Shows accessible success popup
-            form.reset();       // Blanks out the form inputs neatly
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                toggleBtn.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.classList.add('dark');
+                toggleBtn.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
         });
     </script>
 </body>
