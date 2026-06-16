@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Task Matrix | Chandu Palleti</title>
+    <link rel="stylesheet" href="todo-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="matrix-container">
+        <a href="index.html" class="back-link">← Return to Control Center</a>
+
+        <header class="matrix-header">
+            <div>
+                <h1>Quantum Task Matrix</h1>
+                <p class="subtitle">Advanced State-Driven Task Architecture</p>
+            </div>
+            <button id="theme-matrix-toggle" aria-label="Toggle Theme">🌙</button>
+        </header>
+
+        <section class="analytics-card">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-num" id="total-count">0</span>
+                    <span class="stat-label">Total Allocated</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num" id="completed-count" style="color: var(--neon-green);">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num" id="efficiency-rate" style="color: var(--neon-cyan);">0%</span>
+                    <span class="stat-label">Efficiency Rate</span>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="matrix-progress" style="width: 0%"></div>
+            </div>
+        </section>
+
+        <section class="input-card">
+            <form id="task-form" class="matrix-form">
+                <div class="input-group main-input">
+                    <input type="text" id="task-input" placeholder="Initialize new operational task..." required autocomplete="off">
+                </div>
+                <div class="input-controls-row">
+                    <div class="input-group">
+                        <label for="task-priority">Priority Matrix</label>
+                        <select id="task-priority">
+                            <option value="low">Priority: Low</option>
+                            <option value="medium" selected>Priority: Medium</option>
+                            <option value="high">Priority: High 🔥</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="task-date">Target Timeline</label>
+                        <input type="date" id="task-date">
+                    </div>
+                    <button type="submit" class="btn-matrix-add">Deploy Task ⚡</button>
+                </div>
+            </form>
+        </section>
+
+        <div class="filter-search-layer">
+            <div class="search-box">
+                <input type="text" id="matrix-search" placeholder="Filter matrix by keyword...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Signals</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+        </div>
+
+        <main class="task-stream-container">
+            <ul id="task-matrix-stream" class="task-list">
+                </ul>
+        </main>
+    </div>
+
+    <script src="todo.js"></script>
+</body>
+</html>
